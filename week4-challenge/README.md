@@ -122,8 +122,8 @@ The app includes:
 
 ## Lighthouse Accessibility
 
-![![Lighthouse accessibility score for Duka Stock Manager]](lighthouse.png)
+![Lighthouse accessibility score for Duka Stock Manager](lighthouse.png)
 
 ## Screenshot
 
-![![Duka Stock Manager showing the summary, the add form and the product list]](<Screenshot.png>)
+![Duka Stock Manager showing the summary, the add form and the product list](Screenshot.png)
