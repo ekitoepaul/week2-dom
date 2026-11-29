@@ -122,4 +122,4 @@ The app includes:
 
 ## Screenshot
 
-![Duka Stock Manager screenshot](screenshot.png)
+![alt text](<Screenshot 2026-11-29 215539.png>)
