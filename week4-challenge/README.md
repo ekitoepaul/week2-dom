@@ -6,7 +6,7 @@ The Duka Stock Manager is a mobile-friendly web app for Mama Wairimu, who runs a
 
 Add your GitHub Pages link here after deployment:
 
-https://your-username.github.io/phase2-javascript/week4-challenge/
+https://ekitoepaul.github.io/phase2-javascript/week4-challenge/
 
 ## Features
 
@@ -122,6 +122,7 @@ The app includes:
 
 ## Screenshot
 
-Add a screenshot of the finished app here.
+![Duka Stock Manager screenshot](Screenshot 2026-11-29 192111.png)
 
-![Duka Stock Manager screenshot](screenshot.png)
+
+
