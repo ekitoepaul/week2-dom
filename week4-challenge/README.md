@@ -120,6 +120,10 @@ The app includes:
 - Status information as text, not colour alone.
 - A responsive layout that works on small phone screens.
 
+## Lighthouse Accessibility
+
+![![Lighthouse accessibility score for Duka Stock Manager]](lighthouse.png)
+
 ## Screenshot
 
-![alt text](<Screenshot 2026-11-29 215539.png>)
+![![Duka Stock Manager showing the summary, the add form and the product list]](<Screenshot.png>)
