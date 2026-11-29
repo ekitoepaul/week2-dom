@@ -25,7 +25,7 @@ function saveData() {
 
 /**
  * Loads products and sales from localStorage.
- * If saved data is missing or broken, it starts with sample products.
+ * If saved data is missing, damaged, or empty, it starts with sample products.
  * @returns {{products: Array, sales: Array}}
  */
 function loadData() {
@@ -54,10 +54,15 @@ function loadData() {
     console.error("Could not load saved data:", error);
   }
 
-  // Add sample products only if this is the first visit
   const isFirstVisit = localStorage.getItem(STORAGE_KEYS.products) === null;
 
-  if (isFirstVisit) {
+  // Load sample products on first visit, when saved data is damaged,
+  // or when the saved product list is empty.
+  if (
+    isFirstVisit ||
+    !isValidProductArray(products) ||
+    products.length === 0
+  ) {
     products = createSampleProducts();
   }
 
@@ -170,16 +175,34 @@ function createProductId() {
 }
 
 /**
- * Returns today's date in ISO format, for example "2026-11-28".
+ * Converts a Date object into a local ISO date string, such as "2026-11-30".
+ * This uses the visitor's local time, rather than UTC.
+ * @param {Date} date
+ * @returns {string}
+ */
+function toLocalISODate(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
+/**
+ * Returns today's local date in ISO format, for example "2026-11-30".
  * @returns {string}
  */
 function getTodayISODate() {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
+  return toLocalISODate(new Date());
+}
 
-  return `${year}-${month}-${day}`;
+/**
+ * Checks whether a sale happened today in the user's local time.
+ * @param {object} sale
+ * @returns {boolean}
+ */
+function isToday(sale) {
+  return toLocalISODate(new Date(sale.soldAt)) === getTodayISODate();
 }
 
 /**
@@ -600,8 +623,12 @@ function validateProductForm(
   const category = String(formData.category || "").trim();
   const buyPrice = Number(formData.buyPrice);
   const sellPrice = Number(formData.sellPrice);
-  const quantity = Number(formData.quantity);
-  const reorderLevel = Number(formData.reorderLevel);
+
+  const quantityText = String(formData.quantity ?? "").trim();
+  const quantity = Number(quantityText);
+
+  const reorderLevelText = String(formData.reorderLevel ?? "").trim();
+  const reorderLevel = Number(reorderLevelText);
 
   // Name must be entered and must not duplicate another product
   if (!name) {
@@ -652,8 +679,14 @@ function validateProductForm(
     errors.push("sell-price");
   }
 
-  // Quantity is only required when adding a new product
-  if (!isEditForm && (!Number.isInteger(quantity) || quantity < 0)) {
+  // Quantity is only required when adding a new product.
+  // An empty field must not be treated as zero.
+  if (
+    !isEditForm &&
+    (quantityText === "" ||
+      !Number.isInteger(quantity) ||
+      quantity < 0)
+  ) {
     showError(
       form,
       "quantity",
@@ -662,8 +695,13 @@ function validateProductForm(
     errors.push("quantity");
   }
 
-  // Reorder level must be a whole number of 0 or more
-  if (!Number.isInteger(reorderLevel) || reorderLevel < 0) {
+  // Reorder level must be a whole number of 0 or more.
+  // An empty field must not be treated as zero.
+  if (
+    reorderLevelText === "" ||
+    !Number.isInteger(reorderLevel) ||
+    reorderLevel < 0
+  ) {
     showError(
       form,
       "reorder-level",
@@ -753,12 +791,8 @@ function renderSummary() {
     0,
   );
 
-  // Sales made today only; older sales remain saved but are not counted
-  const today = getTodayISODate();
-
-  const salesToday = state.sales.filter((sale) => {
-    return sale.soldAt.slice(0, 10) === today;
-  });
+  // Sales made today only, using the user's local date
+  const salesToday = state.sales.filter(isToday);
 
   const salesValueToday = salesToday.reduce(
     (total, sale) => total + sale.price,
@@ -899,11 +933,7 @@ function renderProducts() {
  * Renders sales made today.
  */
 function renderSales() {
-  const today = getTodayISODate();
-
-  const salesToday = state.sales.filter(
-    (sale) => sale.soldAt.slice(0, 10) === today,
-  );
+  const salesToday = state.sales.filter(isToday);
 
   elements.salesList.replaceChildren();
 
