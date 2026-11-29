@@ -62,7 +62,7 @@
         <h2 id="add-heading">Add a product</h2>
 
         <!-- novalidate lets JavaScript show custom accessible error messages -->
-        <form id="product-form" novalidate>
+        <form id="product-form" novalidate autocomplete="off">
           <div class="field">
             <label for="product-name">Product name</label>
             <input
@@ -80,6 +80,7 @@
             <select
               id="product-category"
               name="category"
+              autocomplete="off"
               aria-describedby="category-error"
             >
               <option value="">Choose a category</option>
@@ -100,6 +101,7 @@
                 type="number"
                 min="0"
                 step="0.01"
+                autocomplete="off"
                 aria-describedby="buy-price-error"
               />
               <p class="error" id="buy-price-error" hidden></p>
@@ -113,6 +115,7 @@
                 type="number"
                 min="0"
                 step="0.01"
+                autocomplete="off"
                 aria-describedby="sell-price-error"
               />
               <p class="error" id="sell-price-error" hidden></p>
@@ -128,6 +131,7 @@
                 type="number"
                 min="0"
                 step="1"
+                autocomplete="off"
                 aria-describedby="quantity-error"
               />
               <p class="error" id="quantity-error" hidden></p>
@@ -141,6 +145,7 @@
                 type="number"
                 min="0"
                 step="1"
+                autocomplete="off"
                 aria-describedby="reorder-level-error"
               />
               <p class="error" id="reorder-level-error" hidden></p>
@@ -162,6 +167,7 @@
               id="search"
               type="search"
               placeholder="Search by product name"
+              autocomplete="off"
             />
           </div>
 
@@ -204,7 +210,7 @@
 
     <!-- Edit product dialog -->
     <dialog id="edit-dialog" aria-labelledby="edit-title">
-      <form id="edit-form" novalidate>
+      <form id="edit-form" novalidate autocomplete="off">
         <h2 id="edit-title">Edit product</h2>
 
         <div class="field">
@@ -213,9 +219,10 @@
             id="edit-name"
             name="name"
             type="text"
-            aria-describedby="name-error"
+            autocomplete="off"
+            aria-describedby="edit-name-error"
           />
-          <p class="error" id="name-error" hidden></p>
+          <p class="error" id="edit-name-error" hidden></p>
         </div>
 
         <div class="field-row">
@@ -227,9 +234,10 @@
               type="number"
               min="0"
               step="0.01"
-              aria-describedby="buy-price-error"
+              autocomplete="off"
+              aria-describedby="edit-buy-price-error"
             />
-            <p class="error" id="buy-price-error" hidden></p>
+            <p class="error" id="edit-buy-price-error" hidden></p>
           </div>
 
           <div class="field">
@@ -240,9 +248,10 @@
               type="number"
               min="0"
               step="0.01"
-              aria-describedby="sell-price-error"
+              autocomplete="off"
+              aria-describedby="edit-sell-price-error"
             />
-            <p class="error" id="sell-price-error" hidden></p>
+            <p class="error" id="edit-sell-price-error" hidden></p>
           </div>
         </div>
 
@@ -254,9 +263,10 @@
             type="number"
             min="0"
             step="1"
-            aria-describedby="reorder-level-error"
+            autocomplete="off"
+            aria-describedby="edit-reorder-level-error"
           />
-          <p class="error" id="reorder-level-error" hidden></p>
+          <p class="error" id="edit-reorder-level-error" hidden></p>
         </div>
 
         <div class="dialog-actions">

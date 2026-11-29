@@ -75,7 +75,7 @@ function isValidProductArray(value) {
 
 /**
  * Checks that a product object has all required properties.
- * @param {*} product
+ * @param {*} value
  * @returns {boolean}
  */
 function isValidProduct(product) {
@@ -104,7 +104,7 @@ function isValidSaleArray(value) {
 
 /**
  * Checks that a sale object has all required properties.
- * @param {*} sale
+ * @param {*} value
  * @returns {boolean}
  */
 function isValidSale(sale) {
@@ -303,10 +303,13 @@ function clearErrors(form) {
  * @param {string} message
  */
 function showError(form, fieldName, message) {
-  const errorElement = form.querySelector(`#${fieldName}-error`);
+  const isEditForm = form === elements.editForm;
+  const prefix = isEditForm ? "edit-" : "";
+
+  const errorElement = form.querySelector(`#${prefix}${fieldName}-error`);
 
   if (!errorElement) {
-    console.warn(`Missing error element: #${fieldName}-error`);
+    console.warn(`Missing error element: #${prefix}${fieldName}-error`);
     return;
   }
 
@@ -314,11 +317,11 @@ function showError(form, fieldName, message) {
   errorElement.hidden = false;
 
   const fieldIdMap = {
-    name: "product-name",
-    "buy-price": "buy-price",
-    "sell-price": "sell-price",
+    name: isEditForm ? "edit-name" : "product-name",
+    "buy-price": isEditForm ? "edit-buy-price" : "buy-price",
+    "sell-price": isEditForm ? "edit-sell-price" : "sell-price",
     quantity: "quantity",
-    "reorder-level": "reorder-level",
+    "reorder-level": isEditForm ? "edit-reorder-level" : "reorder-level",
   };
 
   const field = form.querySelector(`#${fieldIdMap[fieldName]}`);
@@ -339,13 +342,15 @@ function focusFirstError(form) {
     return;
   }
 
-  // Maps an error ID to the correct input ID
+  const isEditForm = form === elements.editForm;
+  const prefix = isEditForm ? "edit-" : "";
+
   const fieldIdMap = {
-    "name-error": "product-name",
-    "buy-price-error": "buy-price",
-    "sell-price-error": "sell-price",
+    "name-error": isEditForm ? "edit-name" : "product-name",
+    "buy-price-error": isEditForm ? "edit-buy-price" : "buy-price",
+    "sell-price-error": isEditForm ? "edit-sell-price" : "sell-price",
     "quantity-error": "quantity",
-    "reorder-level-error": "reorder-level",
+    "reorder-level-error": isEditForm ? "edit-reorder-level" : "reorder-level",
   };
 
   const fieldId = fieldIdMap[firstError.id];
